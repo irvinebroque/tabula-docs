@@ -93,6 +93,44 @@ Vercel will prompt for the directory to deploy — enter `src`.
 
 ---
 
+## Cloudflare Workers
+
+[Cloudflare Workers](https://developers.cloudflare.com/workers/static-assets/) serves static sites like Tabula directly from Cloudflare's network with no build step required.
+
+### From the CLI
+
+Install the [`cf` CLI](https://developers.cloudflare.com/cf/) and sign in:
+
+```bash
+npm install --global cf
+cf auth login
+```
+
+From the folder containing your `src/` directory (with `api.json` inside), run `cf init .` to auto-detect `src/` and generate [`cloudflare.config.ts`](https://developers.cloudflare.com/cf/projects/cloudflare-config/) along with `dev`, `build`, and `deploy` scripts:
+
+```bash
+cf init .
+cf dev      # preview locally
+cf deploy   # deploy to Cloudflare Workers
+```
+
+To deploy the static `src/` directory directly without adding configuration files:
+
+```bash
+cf deploy ./src
+```
+
+### From Git (Workers Builds)
+
+1. Run `cf init .` locally and push your repository to GitHub or GitLab.
+2. In the [Cloudflare dashboard](https://dash.cloudflare.com), go to **Workers & Pages → Create application** and connect your repository via [Workers Builds](https://developers.cloudflare.com/workers/ci-cd/builds/).
+3. Leave **Build command** empty and set **Deploy command** to `npx cf deploy`.
+4. Deploy.
+
+Repositories without a configuration file can also be connected directly — Workers Builds detects the static directory and opens a pull request with the configuration.
+
+---
+
 ## Cloudflare Pages
 
 1. Connect your repository in the [Cloudflare Pages dashboard](https://dash.cloudflare.com).
