@@ -89,14 +89,14 @@ See [`docs/validator.md`](docs/validator.md) for the full list of checks.
 
 ## Documentation
 
-| Doc                                                    | Content                                         |
-| ------------------------------------------------------ | ----------------------------------------------- |
-| [`docs/getting-started.md`](docs/getting-started.md)   | CLI and manual setup walkthrough                |
-| [`docs/schema-reference.md`](docs/schema-reference.md) | Complete `api.json` field reference             |
-| [`docs/theming.md`](docs/theming.md)                   | Colors, fonts, logo, dark mode                  |
-| [`docs/custom-endpoints.md`](docs/custom-endpoints.md) | Non-CRUD endpoints, file uploads                |
-| [`docs/validator.md`](docs/validator.md)               | Linter usage and GitHub Actions integration     |
-| [`docs/deployment.md`](docs/deployment.md)             | GitHub Pages, Vercel, Netlify, Cloudflare Pages |
+| Doc                                                    | Content                                                             |
+| ------------------------------------------------------ | ------------------------------------------------------------------- |
+| [`docs/getting-started.md`](docs/getting-started.md)   | CLI and manual setup walkthrough                                    |
+| [`docs/schema-reference.md`](docs/schema-reference.md) | Complete `api.json` field reference                                 |
+| [`docs/theming.md`](docs/theming.md)                   | Colors, fonts, logo, dark mode                                      |
+| [`docs/custom-endpoints.md`](docs/custom-endpoints.md) | Non-CRUD endpoints, file uploads                                    |
+| [`docs/validator.md`](docs/validator.md)               | Linter usage and GitHub Actions integration                         |
+| [`docs/deployment.md`](docs/deployment.md)             | GitHub Pages, Vercel, Netlify, Cloudflare Workers, Cloudflare Pages |
 
 ---
 

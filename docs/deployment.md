@@ -93,6 +93,38 @@ Vercel will prompt for the directory to deploy — enter `src`.
 
 ---
 
+## Cloudflare Workers
+
+[Cloudflare Workers](https://developers.cloudflare.com/workers/static-assets/) serves static sites like Tabula directly from Cloudflare's network with no build step required.
+
+### From the CLI
+
+Using a current Node.js LTS release, install the [`cf` CLI](https://developers.cloudflare.com/cf/) and sign in:
+
+```bash
+npm install --global cf@latest
+cf auth login
+```
+
+From the parent of the folder containing `index.html` and `api.json` (`src/` in this example), preview with `npx serve src`, then deploy the folder directly:
+
+```bash
+cf deploy ./src
+```
+
+To customize the Worker, optionally run `cf init .` in the parent directory to generate [`cloudflare.config.ts`](https://developers.cloudflare.com/cf/projects/cloudflare-config/). Keep passing `./src` when deploying.
+
+### From Git (Workers Builds)
+
+1. Push your repository to GitHub or GitLab.
+2. In the [Cloudflare dashboard](https://dash.cloudflare.com), go to **Workers & Pages → Create application** and connect your repository via [Workers Builds](https://developers.cloudflare.com/workers/ci-cd/builds/).
+3. Leave **Build command** empty and set **Deploy command** to `npx cf@latest deploy ./src`.
+4. Deploy.
+
+If Workers Builds proposes automatic configuration, check that the selected directory contains both `index.html` and `api.json`.
+
+---
+
 ## Cloudflare Pages
 
 1. Connect your repository in the [Cloudflare Pages dashboard](https://dash.cloudflare.com).
